@@ -49,7 +49,7 @@ export default function WhatsAppButton() {
 
       <div className="relative w-16 h-16 md:w-18 md:h-18 bg-[#25D366] rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.15)] p-3 flex items-center justify-center border border-[#25D366] transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:shadow-[0_6px_24px_rgba(0,0,0,0.2)]">
         <Image
-          src="/assets/images/whatsapp_logo-1.png"
+          src="/assets/images/social_media/whatsapp_logo-1.png"
           alt="WhatsApp"
           width={60}
           height={60}
