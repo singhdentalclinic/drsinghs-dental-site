@@ -11,7 +11,7 @@ export default function RatingDisplay({ rating, reviewCount }) {
             name="StarIcon"
             size={32}
             variant="solid"
-            className={`${star <= Math.floor(rating) ? 'text-accent' : 'text-white/30'} mx-1`}
+            className={`${star <= Math.floor(rating) ? 'text-amber-400' : 'text-white/30'} mx-1`}
           />
         ))}
       </div>

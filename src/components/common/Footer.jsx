@@ -33,20 +33,18 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
           <div className="space-y-4">
-            <Link href="/" className="flex items-center space-x-3 group">
+            <Link
+              href="/"
+              className="relative block h-[72px] w-48 overflow-hidden rounded-xl bg-white md:h-[84px] md:w-56"
+            >
               <Image
-                src="/assets/images/clinic-logo.png"
+                src="/assets/images/dark_logo.webp"
                 alt="Singh Dental Clinic"
-                width={48}
-                height={48}
-                className="w-12 h-12 object-contain"
+                width={3840}
+                height={2160}
+                className="absolute -top-2 left-0 block h-auto w-full md:-top-2.5"
+                sizes="(max-width: 768px) 192px, 224px"
               />
-              <div className="flex flex-col font-monotype-corsiva">
-                <span className="text-[24px] font-bold leading-tight">Dr. Singh&apos;s</span>
-                <span className="text-[16px] text-white/80 leading-tight">
-                  Dental Clinic and Implant Center
-                </span>
-              </div>
             </Link>
             <p className="font-body text-sm text-white/80 leading-relaxed">
               Uttarakhand&apos;s most trusted dental clinic with 20+ years of expertise in painless
@@ -64,7 +62,7 @@ export default function Footer() {
                 aria-label="Visit our Facebook page"
               >
                 <Image
-                  src="/assets/images/facebook_logo.png"
+                  src="/assets/images/social_media/facebook_logo.png"
                   alt="Facebook"
                   width={30}
                   height={28}
@@ -79,7 +77,7 @@ export default function Footer() {
                 aria-label="Visit our Instagram page"
               >
                 <Image
-                  src="/assets/images/instagram_logo.png"
+                  src="/assets/images/social_media/instagram_logo.png"
                   alt="Instagram"
                   width={30}
                   height={30}
@@ -94,7 +92,7 @@ export default function Footer() {
                 aria-label="Visit our YouTube channel"
               >
                 <Image
-                  src="/assets/images/youtube_logo.png"
+                  src="/assets/images/social_media/youtube_logo.png"
                   alt="YouTube"
                   width={28}
                   height={28}

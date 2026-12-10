@@ -52,32 +52,24 @@ export default function Header({ transparent = false }) {
         }`}
     >
       <div className="w-full">
-        <div className="flex items-center justify-between h-16 px-6 xl:px-12">
+        <div className="flex items-center justify-between min-h-6 px-6 xl:px-12">
           {/* Logo */}
           <Link
             href="/"
-            className={`flex items-center space-x-3 group transition-all duration-300 rounded-2xl ${isScrolled
-              ? 'bg-transparent p-0 border-transparent shadow-none'
-              : 'bg-white p-0.5 md:p-0.5 shadow-lg border border-muted hover:shadow-xl'
-              }`}
+            className="group flex shrink-0 items-center"
           >
-            <div className="relative w-9 h-9 md:w-11 md:h-11 group-hover:scale-110 transition-transform duration-300">
+            <div className="relative h-[72px] w-48 overflow-hidden md:h-[84px] md:w-56 group-hover:scale-110 transition-transform duration-300">
               <Image
-                src="/assets/images/clinic-logo.png"
+                src="/assets/images/dark_logo.webp"
                 alt="Dr. Singh's Dental and Implant Center Logo"
-                fill
-                className="object-contain"
-                sizes="(max-width: 768px) 48px, 64px"
+                width={3840}
+                height={2160}
+                className="absolute -top-2 left-0 block h-auto w-full md:-top-2.5"
+                sizes="(max-width: 768px) 192px, 224px"
                 priority
               />
             </div>
 
-            <div className="flex flex-col font-monotype-corsiva pr-2 md:pr-4">
-              <span className="text-xl font-bold leading-tight text-primary">Dr. Singh&apos;s</span>
-              <span className="text-xs leading-tight text-text-secondary">
-                Dental and Implant Center
-              </span>
-            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -140,7 +132,7 @@ export default function Header({ transparent = false }) {
           <div className="hidden xl:flex items-center">
             <Link
               href="tel:+918449830107"
-              className="cursor-pointer transition-all bg-secondary text-white px-4 py-1.5 rounded-lg border-primary border-b-[4px] hover:brightness-110 hover:-translate-y-[1px] hover:border-b-[6px] active:border-b-[2px] active:brightness-90 active:translate-y-[2px] text-base font-bold"
+              className="cursor-pointer transition-all bg-primary text-white px-4 py-1.5 rounded-lg border-secondary border-b-[4px] hover:brightness-110 hover:-translate-y-[1px] hover:border-b-[6px] active:border-b-[2px] active:brightness-90 active:translate-y-[2px] text-base font-bold"
             >
               Call us
             </Link>

@@ -96,7 +96,7 @@ export default function ContactForm({ inquiryTypes }) {
           {/* Left Column - Image */}
           <div className="relative h-64 lg:h-auto overflow-hidden">
             <Image
-              src="/assets/images/telephone.png"
+              src="/assets/images/telephone.webp"
               alt="Contact Us"
               fill
               className="object-cover"

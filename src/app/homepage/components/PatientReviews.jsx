@@ -50,7 +50,7 @@ const ReviewCard = ({ review }) => {
           {/* Render stars for visually premium feel */}
           <div className="flex space-x-0.5">
             {[...Array(5)].map((_, i) => (
-              <Icon key={i} name="StarIcon" size={14} variant="solid" className="text-tertiary" />
+              <Icon key={i} name="StarIcon" size={14} variant="solid" className="text-amber-400" />
             ))}
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function PatientReviews({ reviews }) {
                   name="StarIcon"
                   size={28}
                   variant="solid"
-                  className="text-tertiary"
+                  className="text-amber-400"
                 />
               ))}
             </div>
@@ -241,7 +241,7 @@ export default function PatientReviews({ reviews }) {
                   <span className="font-bold text-text-primary leading-none text-sm">4.8</span>
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
-                      <StarIcon key={i} className="w-3 h-3 text-tertiary" />
+                      <StarIcon key={i} className="w-3 h-3 text-amber-400" />
                     ))}
                   </div>
                 </div>
