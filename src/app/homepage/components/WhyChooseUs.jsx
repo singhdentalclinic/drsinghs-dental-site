@@ -39,7 +39,7 @@ export default function WhyChooseUs({ features }) {
         </motion.div>
 
         <motion.div
-          className="flex overflow-x-auto gap-6 -mx-4 px-4 pb-6 snap-x snap-mandatory scroll-smooth touch-pan-x scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:mx-0 sm:px-0 sm:overflow-visible sm:snap-none sm:pb-0"
+          className="flex overflow-x-auto gap-6 -mx-4 px-4 pb-6 snap-x snap-mandatory scroll-smooth scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:mx-0 sm:px-0 sm:overflow-visible sm:snap-none sm:pb-0"
           variants={staggerContainer(0.1)}
           initial="initial"
           whileInView="animate"
@@ -56,7 +56,6 @@ export default function WhyChooseUs({ features }) {
                 borderColor: 'rgba(59, 130, 246, 0.1)',
               }}
               className="flex-none w-[85vw] snap-center sm:w-auto bg-white rounded-xl p-6 md:p-8 border border-transparent shadow-elevation-sm"
-              style={{ willChange: 'transform, opacity, filter' }}
             >
               <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center mb-4 md:mb-6">
                 <Icon name={feature?.icon} size={32} variant="solid" className="text-white" />

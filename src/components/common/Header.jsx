@@ -14,11 +14,16 @@ export default function Header({ transparent = false }) {
   const [mobileExpanded, setMobileExpanded] = useState(null);
 
   useEffect(() => {
+    let scrolled = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      const next = window.scrollY > 10;
+      if (next === scrolled) return;
+      scrolled = next;
+      setIsScrolled(next);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

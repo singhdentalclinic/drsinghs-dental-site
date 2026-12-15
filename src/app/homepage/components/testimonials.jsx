@@ -36,6 +36,31 @@ const testimonials = [
   },
 ];
 
+function VideoPreview({ videoId, name }) {
+  const ref = useRef(null);
+  const nearby = useInView(ref, { margin: '120px 0px' });
+
+  return (
+    <div ref={ref} className="absolute inset-0">
+      <Image
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt=""
+        fill
+        unoptimized
+        className="object-cover"
+      />
+      {nearby && (
+        <iframe
+          title={name + " testimonial preview"}
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1`}
+          className="absolute top-1/2 left-1/2 w-full h-[133.33%] -translate-x-1/2 -translate-y-1/2 bg-black"
+          allow="autoplay"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function VideoTestimonials() {
   const [selectedVideoUrl, setSelectedVideoUrl] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -113,19 +138,14 @@ export default function VideoTestimonials() {
                 variants={fadeInUp}
                 whileHover={{ scale: 1.02 }}
                 className="flex-shrink-0 w-[70vw] sm:w-[50vw] md:w-auto snap-center"
-                style={{ willChange: 'transform, opacity, filter' }}
               >
                 <div
                   className="group relative bg-black rounded-[2rem] shadow-xl overflow-hidden cursor-pointer aspect-[3/4]"
                   onClick={() => openVideo(testimonial.videoUrl)}
                 >
                   {/* Background Video (Muted Autoplay) */}
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden scale-105 group-hover:scale-110 transition-transform duration-700">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1`}
-                      className="absolute top-1/2 left-1/2 w-full h-[133.33%] -translate-x-1/2 -translate-y-1/2 opacity-60 group-hover:opacity-80 transition-opacity duration-500"
-                      allow="autoplay"
-                    />
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-60 group-hover:opacity-80 scale-105 group-hover:scale-110 transition-[transform,opacity] duration-700">
+                    <VideoPreview videoId={videoId} name={testimonial.name} />
                   </div>
 
                   <div className="absolute inset-0 bg-black/10 transition-colors duration-300 group-hover:bg-transparent" />
@@ -154,7 +174,7 @@ export default function VideoTestimonials() {
       <div className="w-full px-4 md:px-6 lg:px-8 mt-4 md:mt-2">
         <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-6 md:gap-0 min-h-[80px]">
           {/* Google Review Card Cluster - Extreme Left */}
-          <div className="flex justify-start">
+          <div className="flex justify-start min-h-[88px]">
             <AnimatePresence>
               {isInView && (
                 <motion.div
