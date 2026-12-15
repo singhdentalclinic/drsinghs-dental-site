@@ -2,9 +2,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     },
     "lib": [
       "dom",
@@ -33,7 +31,7 @@
     ".next/types/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
-    "build/next/types/**/*.ts"
+    "build/next-dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
