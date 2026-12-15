@@ -42,7 +42,7 @@ export default function TreatmentSpecialties({ treatments }) {
         </motion.div>
 
         <motion.div
-          className="flex overflow-x-auto gap-6 -mx-4 px-4 pt-6 pb-6 snap-x snap-mandatory scroll-smooth touch-pan-x scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:mx-0 sm:px-0 sm:pt-0 sm:overflow-visible sm:snap-none sm:pb-0"
+          className="flex overflow-x-auto gap-6 -mx-4 px-4 pt-6 pb-6 snap-x snap-mandatory scroll-smooth scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-8 sm:mx-0 sm:px-0 sm:pt-0 sm:overflow-visible sm:snap-none sm:pb-0"
           variants={staggerContainer(0.06)}
           initial="initial"
           whileInView="animate"
@@ -58,7 +58,6 @@ export default function TreatmentSpecialties({ treatments }) {
                   '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
               }}
               className="flex-none w-[85vw] snap-center sm:w-auto group bg-white rounded-xl border border-muted shadow-elevation-sm overflow-hidden"
-              style={{ willChange: 'transform, opacity, filter' }}
             >
               <div className="aspect-[4/3] overflow-hidden">
                 <AppImage

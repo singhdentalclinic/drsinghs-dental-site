@@ -52,14 +52,15 @@ export default function DoctorExpertise({ doctor }) {
             {/* Mobile Header: Side-by-side profile on mobile, hidden on desktop */}
             <div className="flex items-center gap-4 mb-2 md:hidden">
               <div className="relative">
-                <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-primary/10 shadow-elevation-md touch-none active:scale-95 transition-transform cursor-zoom-in">
+                <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-primary/10 shadow-elevation-md touch-pan-y active:scale-95 transition-transform cursor-zoom-in">
                   <AppImage
                     src={doctor?.image}
                     alt={doctor?.alt}
-                    className="w-full h-full object-cover object-top select-none pointer-events-none"
+                    className="w-full h-full object-cover object-top select-none"
                     onPointerDown={handlePointerDown}
                     onPointerUp={handlePointerUp}
                     onPointerLeave={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
                   />
                 </div>
                 {/* Mobile Experience Badge */}
@@ -86,20 +87,20 @@ export default function DoctorExpertise({ doctor }) {
 
             {/* Desktop Only Image Container */}
             <div className="relative w-fit mx-0 hidden md:block">
-              <div className="w-32 h-40 md:w-full md:h-auto md:aspect-[3/4] overflow-hidden rounded-2xl shadow-elevation-lg border-2 border-muted cursor-zoom-in touch-none active:scale-95 transition-transform">
+              <div className="w-32 h-40 md:w-full md:h-auto md:aspect-[3/4] overflow-hidden rounded-2xl shadow-elevation-lg border-2 border-muted cursor-zoom-in touch-pan-y active:scale-95 transition-transform">
                 <AppImage
                   src={doctor?.image}
                   alt={doctor?.alt}
-                  className="w-full h-full object-cover select-none pointer-events-none"
+                  className="w-full h-full object-cover select-none"
                   onPointerDown={handlePointerDown}
                   onPointerUp={handlePointerUp}
                   onPointerLeave={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
                 />
               </div>
 
               <motion.div
                 className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-muted rounded-xl shadow-elevation-lg border border-tertiary p-3 md:p-6 z-20"
-                style={{ willChange: 'transform, opacity, filter' }}
                 variants={fadeInUp}
                 initial="initial"
                 whileInView="animate"

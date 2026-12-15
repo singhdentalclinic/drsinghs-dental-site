@@ -2,13 +2,13 @@ import Header from '@/components/common/Header';
 import HeroSection from './homepage/components/HeroSection';
 import dynamic from 'next/dynamic';
 
-const VideoTestimonials = dynamic(() => import('./homepage/components/testimonials'), { ssr: false });
+const VideoTestimonials = dynamic(() => import('./homepage/components/testimonials'));
 const TreatmentSpecialties = dynamic(() => import('./homepage/components/TreatmentSpecialties'));
 const DoctorExpertise = dynamic(() => import('./homepage/components/DoctorExpertise'));
-const PatientReviews = dynamic(() => import('./homepage/components/PatientReviews'), { ssr: false });
+const PatientReviews = dynamic(() => import('./homepage/components/PatientReviews'));
 const WhyChooseUs = dynamic(() => import('./homepage/components/WhyChooseUs'));
 const AppointmentCTA = dynamic(() => import('./homepage/components/AppointmentCTA'));
-const ImagesCarousel = dynamic(() => import('./homepage/components/imagescarousel'), { ssr: false });
+const ImagesCarousel = dynamic(() => import('./homepage/components/imagescarousel'));
 const FAQ = dynamic(() => import('./homepage/components/faq'));
 import Footer from '@/components/common/Footer';
 import { BackgroundProvider } from '@/contexts/BackgroundContext';
@@ -29,40 +29,6 @@ export default function Home() {
       crowns: '2L',
       rating: 4.8,
       reviews: '4.8',
-    },
-    heroData: {
-      testimonials: [
-        {
-          image:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_1d1a6cf71-1763301532880.png',
-          alt: 'Smiling Indian woman in her 30s with long black hair wearing white traditional kurta in bright dental clinic',
-          text: 'Dr. Singh transformed my smile completely! The root canal was absolutely painless, and the entire team made me feel so comfortable. I was terrified of dentists before, but now I actually look forward to my checkups. Highly recommend to anyone with dental anxiety!',
-          name: 'Priya Sharma',
-          treatment: 'Root Canal Treatment',
-          tabletImage:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_1d1a6cf71-1763301532880.png',
-        },
-        {
-          image:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_12b9c2bb3-1763293370864.png',
-          alt: 'Professional Indian man in his 40s with short black hair wearing blue formal shirt smiling confidently',
-          text: "After years of hiding my smile, Dr. Singh's cosmetic dentistry gave me the confidence I always wanted. The dental implants look and feel completely natural. The clinic's modern equipment and hygienic environment exceeded all my expectations. Worth every rupee!",
-          name: 'Rajesh Kumar',
-          treatment: 'Dental Implants',
-          tabletImage:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_12b9c2bb3-1763293370864.png',
-        },
-        {
-          image:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_1bf8f2d50-1763295612500.png',
-          alt: 'Young Indian man in his 20s with beard wearing casual grey t-shirt showing bright smile',
-          text: 'Best dental experience ever! Dr. Singh explained everything clearly and the teeth whitening results are amazing. The staff is incredibly friendly and professional. They even followed up after my treatment to ensure everything was perfect. Five stars all the way!',
-          name: 'Amit Verma',
-          treatment: 'Cosmetic Dentistry',
-          tabletImage:
-            'https://img.rocket.new/generatedImages/rocket_gen_img_1bf8f2d50-1763295612500.png',
-        },
-      ],
     },
     treatments: [
       {
@@ -305,7 +271,7 @@ export default function Home() {
       <Header transparent={true} />
 
       <BackgroundTrigger bgClass="bg-muted">
-        <HeroSection stats={pageData?.stats} heroData={pageData?.heroData} />
+        <HeroSection stats={pageData?.stats} />
       </BackgroundTrigger>
 
       <BackgroundTrigger bgClass="bg-muted">

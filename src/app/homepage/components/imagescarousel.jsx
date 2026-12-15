@@ -53,6 +53,7 @@ export default function ImagesCarousel() {
       duration: 40,
       ease: 'none',
       repeat: -1,
+      paused: true,
     });
 
     // For mobile, we might want to speed it up or adjust duration
@@ -60,7 +61,13 @@ export default function ImagesCarousel() {
       tweenRef.current.duration(25);
     }
 
+    const observer = new IntersectionObserver(([entry]) => {
+      tweenRef.current?.paused(!entry.isIntersecting);
+    });
+    observer.observe(track);
+
     return () => {
+      observer.disconnect();
       if (tweenRef.current) tweenRef.current.kill();
     };
   }, []);
@@ -99,7 +106,7 @@ export default function ImagesCarousel() {
             'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
         }}
       >
-        <div ref={trackRef} className="carousel-track flex gap-4 md:gap-6 w-max">
+        <div ref={trackRef} className="carousel-track flex gap-4 md:gap-6 pr-4 md:pr-6 w-max">
           {/* Double the images to create seamless loop */}
           {[...carouselImages, ...carouselImages].map((img, index) => (
             <div

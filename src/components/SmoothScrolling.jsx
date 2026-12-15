@@ -1,31 +1,26 @@
 'use client';
-import { ReactLenis } from 'lenis/react';
+
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function SmoothScrolling({ children }) {
-  const lenisRef = useRef();
-
+export default function SmoothScrolling({ children }) {
   useEffect(() => {
-    function update(time) {
-      lenisRef.current?.lenis?.raf(time * 1000);
-    }
-
-    gsap.ticker.add(update);
+    const lenis = new Lenis({ autoRaf: false });
+    const update = (time) => lenis.raf(time * 1000);
+    // Advance scroll before GSAP renders the scrubbed timelines.
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(update, false, true);
 
     return () => {
       gsap.ticker.remove(update);
+      lenis.destroy();
     };
-  });
+  }, []);
 
-  return (
-    <ReactLenis root ref={lenisRef} autoRaf={false}>
-      {children}
-    </ReactLenis>
-  );
+  return children;
 }
-
-export default SmoothScrolling;

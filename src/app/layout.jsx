@@ -20,9 +20,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link href="https://fonts.cdnfonts.com/css/amsterdam-handwriting" rel="stylesheet" />
-        <link href="https://fonts.cdnfonts.com/css/geist-mono" rel="stylesheet" />
-        <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -46,21 +43,8 @@ export default function RootLayout({ children }) {
       </head>
 
       <body className="relative">
-        {/* SVG Grain Filter */}
-        <svg style={{ display: 'none' }}>
-          <filter id="grain-filter">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.65"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-        </svg>
-
         <SmoothScrolling>
-          <div className="grain-overlay" style={{ filter: 'url(#grain-filter)' }}></div>
+          <div className="grain-overlay"></div>
           {children}
           <WhatsAppButton />
         </SmoothScrolling>
