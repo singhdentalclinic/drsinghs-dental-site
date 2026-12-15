@@ -108,7 +108,7 @@ export default function ClinicInfo({ className = '' }) {
             name="StarIcon"
             size={24}
             variant="solid"
-            className="text-accent flex-shrink-0 mt-1"
+            className="text-amber-400 flex-shrink-0 mt-1"
           />
           <div className="flex-1">
             <h4 className="text-base font-semibold text-text-primary mb-2">
@@ -122,7 +122,7 @@ export default function ClinicInfo({ className = '' }) {
                     name="StarIcon"
                     size={16}
                     variant="solid"
-                    className={star <= 4 ? 'text-accent' : 'text-accent/50'}
+                    className={star <= 4 ? 'text-amber-400' : 'text-amber-400/50'}
                   />
                 ))}
               </div>

@@ -119,7 +119,7 @@ const ReviewCard = () => {
                   name="StarIcon"
                   size={16}
                   variant="solid"
-                  className="text-tertiary"
+                  className="text-amber-400"
                 />
               ))}
             </div>
@@ -325,13 +325,13 @@ export default function HeroSection({ stats }) {
                     sub: 'Mon-Sun',
                   },
                   {
-                    logo: '/assets/images/implant-logo.png',
+                    logo: '/assets/images/implant-logo.webp',
                     value: `${stats?.implants}+`,
                     label: 'Implants',
                     sub: 'Successful',
                   },
                   {
-                    logo: '/assets/images/crown-logo.png',
+                    logo: '/assets/images/crown-logo.webp',
                     value: `${stats?.crowns}+`,
                     label: 'Crowns',
                     sub: 'Precision',
@@ -407,13 +407,13 @@ export default function HeroSection({ stats }) {
                 sub: 'Mon-Sun',
               },
               {
-                logo: '/assets/images/implant-logo.png',
+                logo: '/assets/images/implant-logo.webp',
                 value: `${stats?.implants}+`,
                 label: 'Implants',
                 sub: 'Successful',
               },
               {
-                logo: '/assets/images/crown-logo.png',
+                logo: '/assets/images/crown-logo.webp',
                 value: `${stats?.crowns}+`,
                 label: 'Crowns',
                 sub: 'Precision',

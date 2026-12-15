@@ -4,25 +4,25 @@ import Image from 'next/image';
 const SOCIAL_LINKS = [
   {
     name: 'Facebook',
-    icon: '/assets/images/facebook_logo.png',
+    icon: '/assets/images/social_media/facebook_logo.png',
     gradient: 'from-primary via-secondary to-secondary',
     url: 'https://www.facebook.com/singhdentalandimplant',
   },
   {
     name: 'Instagram',
-    icon: '/assets/images/instagram_logo.png',
+    icon: '/assets/images/social_media/instagram_logo.png',
     gradient: 'from-[#f09433] via-[#dc2743] to-[#bc1888]',
     url: 'https://www.instagram.com/drsingh_dental/',
   },
   {
     name: 'Youtube',
-    icon: '/assets/images/youtube_logo.png',
+    icon: '/assets/images/social_media/youtube_logo.png',
     gradient: 'from-red-600 via-red-500 to-red-400',
     url: 'https://www.youtube.com/@drsinghdental',
   },
   {
     name: 'WhatsApp',
-    icon: '/assets/images/whatsapp_logo-1.png',
+    icon: '/assets/images/social_media/whatsapp_logo-1.png',
     gradient: 'from-green-600 via-green-500 to-green-400',
     url: 'https://wa.me/918449830107',
   },

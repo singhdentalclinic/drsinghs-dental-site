@@ -49,7 +49,7 @@ export default function TestimonialCard({
                 name="StarIcon"
                 size={16}
                 variant="solid"
-                className={star <= rating ? 'text-accent' : 'text-muted'}
+                className={star <= rating ? 'text-amber-400' : 'text-muted'}
               />
             ))}
           </div>

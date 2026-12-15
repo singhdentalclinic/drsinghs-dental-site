@@ -24,9 +24,9 @@ export default function Home() {
   const pageData = {
     stats: {
       experience: 20,
-      patients: '5L',
-      implants: '60K',
-      crowns: '2L',
+      patients: '3L',
+      implants: '10K',
+      crowns: '2.5L',
       rating: 4.8,
       reviews: '4.8',
     },

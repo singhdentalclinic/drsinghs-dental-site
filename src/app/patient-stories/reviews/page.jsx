@@ -827,7 +827,7 @@ export default function PatientReviewsPage() {
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-muted border border-muted">
-            <Icon name="StarIcon" size={16} className="text-secondary" variant="solid" />
+            <Icon name="StarIcon" size={16} className="text-amber-400" variant="solid" />
             <span className="font-body text-sm font-medium text-primary">Google Verified</span>
           </div>
           <h1 className="font-headline text-[clamp(1.5rem,6vw,3.5rem)] font-bold text-text-primary mb-4">
@@ -882,7 +882,7 @@ export default function PatientReviewsPage() {
                           key={i}
                           name="StarIcon"
                           size={14}
-                          className={i < review.rating ? 'text-tertiary' : 'text-tertiary'}
+                          className="text-amber-400"
                           variant="solid"
                         />
                       ))}
