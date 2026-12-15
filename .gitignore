@@ -43,4 +43,4 @@ jest-test-results.json
 .history/
 
 # Optional: if using TurboRepo or monorepo
-turbo/
+turbo/.next-dev/
