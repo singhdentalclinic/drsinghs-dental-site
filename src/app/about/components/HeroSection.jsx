@@ -39,12 +39,13 @@ export default function HeroSection({ hero }) {
           <div className="relative">
             <div className="aspect-[4/5] rounded-lg overflow-hidden shadow-elevation-lg">
               <AppImage
+                priority
                 src={hero?.image}
                 alt={hero?.imageAlt}
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 bg-accent/20 rounded-full blur-3xl"></div>
+            <div className="absolute -bottom-6 -right-4 md:-right-6 w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 bg-accent/20 rounded-full blur-3xl"></div>
           </div>
         </div>
       </div>

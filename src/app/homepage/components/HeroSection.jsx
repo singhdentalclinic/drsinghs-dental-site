@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -14,7 +14,6 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 import Icon from '@/components/ui/AppIcon';
-import AppImage from '@/components/ui/AppImage';
 
 import ArrowButton from '@/components/ui/arrowbutton';
 
@@ -59,6 +58,7 @@ const HERO_SLIDES = [
 
 const ReviewCard = () => {
   const cardRef = useRef(null);
+  const shadowRef = useRef(null);
   const glowRef = useRef(null);
 
   useEffect(() => {
@@ -73,27 +73,12 @@ const ReviewCard = () => {
         },
       });
 
-      // Softened animation for a more subtle look
-      tl.to([cardRef.current, glowRef.current], {
-        boxShadow: (index) =>
-          index === 0
-            ? '0 20px 40px -15px rgba(0, 0, 0, 0.15), 0 10px 20px -15px rgba(0, 0, 0, 0.1)'
-            : 'none',
-        backgroundColor: (index) => (index === 0 ? '#ffffff' : 'transparent'),
-        opacity: (index) => (index === 1 ? 0.3 : 1),
-        scale: (index) => (index === 0 ? 1.01 : 1),
-        duration: 0.25,
-      })
-        .to([cardRef.current, glowRef.current], {
-          duration: 0.5, // Sustained state
-        })
-        .to([cardRef.current, glowRef.current], {
-          boxShadow: (index) => (index === 0 ? '0 0px 0px 0 rgba(0, 0, 0, 0)' : 'none'),
-          backgroundColor: (index) => (index === 0 ? '#ffffff' : 'transparent'),
-          opacity: (index) => (index === 1 ? 0 : 1),
-          scale: (index) => (index === 0 ? 1 : 1),
-          duration: 0.25,
-        });
+      // Fade a prepainted shadow and glow, retaining the 25/50/25 timing.
+      tl.to(cardRef.current, { scale: 1.01, duration: 0.25 }, 0)
+        .to(shadowRef.current, { opacity: 1, duration: 0.25 }, 0)
+        .to(glowRef.current, { opacity: 0.3, duration: 0.25 }, 0)
+        .to(cardRef.current, { scale: 1, duration: 0.25 }, 0.75)
+        .to([shadowRef.current, glowRef.current], { opacity: 0, duration: 0.25 }, 0.75);
     }, cardRef);
 
     return () => ctx.revert();
@@ -117,6 +102,12 @@ const ReviewCard = () => {
         ref={cardRef}
         className="bg-white rounded-xl p-3 md:p-4 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 border border-muted mb-8 mx-auto relative z-[10000] isolate"
       >
+        <div
+          ref={shadowRef}
+          className="absolute inset-0 rounded-xl opacity-0 pointer-events-none"
+          style={{ boxShadow: '0 20px 40px -15px rgba(0,0,0,0.15), 0 10px 20px -15px rgba(0,0,0,0.1)' }}
+        />
+        <link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet" />
         {/* Left side: Rating */}
         <div className="flex flex-col items-center gap-1">
           <div className="flex items-center gap-2 whitespace-nowrap">
@@ -158,6 +149,8 @@ export default function HeroSection({ stats }) {
   const [isSwipe, setIsSwipe] = useState(false);
 
   const slides = HERO_SLIDES;
+  const heroRef = useRef(null);
+  const visible = useInView(heroRef);
 
   // Auto-rotate slides
   const AUTO_SLIDE_DELAY = 6000;
@@ -171,16 +164,18 @@ export default function HeroSection({ stats }) {
     }, AUTO_SLIDE_DELAY);
   }, [slides.length]);
   useEffect(() => {
+    if (!visible) return;
     resetAutoSlide();
-    if (isSwipe) {
-      const timer = setTimeout(() => setIsSwipe(false), 1000); // Reset after 1 second
-      return () => clearTimeout(timer);
-    }
-  }, [currentSlideIndex, isSwipe, resetAutoSlide]);
+    const timer = isSwipe ? setTimeout(() => setIsSwipe(false), 1000) : null;
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(slideTimeoutRef.current);
+    };
+  }, [currentSlideIndex, isSwipe, resetAutoSlide, visible]);
 
   const currentSlide = slides[currentSlideIndex];
   return (
-    <section className="relative group">
+    <section ref={heroRef} className="relative group">
       <div className="relative w-full overflow-hidden z-10 isolate">
         {/* Navigation Buttons - Positioned absolute on the image */}
         <div className="absolute left-4 top-1/2 -translate-y-1/2 z-30 hidden md:block rotate-180">
@@ -203,7 +198,7 @@ export default function HeroSection({ stats }) {
         </div>
 
         {/* SLIDING IMAGE CONTAINER */}
-        <div className="relative w-full bg-white">
+        <div className="relative w-full bg-white aspect-[1080/1710] md:aspect-square lg:aspect-[2560/1050]">
           <AnimatePresence mode="wait" custom={isSwipe}>
             <motion.div
               key={currentSlide.id}
@@ -244,32 +239,20 @@ export default function HeroSection({ stats }) {
               className="w-full h-full cursor-grab active:cursor-grabbing"
             >
               <Link href="/book-appointment" className="block w-full h-full cursor-pointer">
-                {/* Mobile Image (Taller) */}
-                <div className="block md:hidden w-full aspect-[1080/1710] relative">
-                  <AppImage
+                <picture>
+                  <source media="(min-width: 1024px)" srcSet={currentSlide.desktopImage} />
+                  <source media="(min-width: 768px)" srcSet={currentSlide.tabletImage} />
+                  {/* Each breakpoint has its own precompressed WebP crop. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={currentSlide.mobileImage}
                     alt={currentSlide.alt}
+                    fetchPriority="high"
+                    decoding="async"
+                    draggable={false}
                     className="w-full h-full object-cover"
                   />
-                </div>
-
-                {/* Tablet Image (Slightly Taller) */}
-                <div className="hidden md:block lg:hidden w-full aspect-[768/768] relative">
-                  <AppImage
-                    src={currentSlide.tabletImage}
-                    alt={currentSlide.alt}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Desktop Image (Ultra-wide) */}
-                <div className="hidden lg:block w-full aspect-[2560/1050] relative">
-                  <AppImage
-                    src={currentSlide.desktopImage}
-                    alt={currentSlide.alt}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                </picture>
               </Link>
             </motion.div>
           </AnimatePresence>
@@ -294,13 +277,12 @@ export default function HeroSection({ stats }) {
                 }`}
               aria-label={`Go to slide ${idx + 1}`}
             >
-              {idx === currentSlideIndex && (
+              {visible && idx === currentSlideIndex && (
                 <motion.div
-                  className="absolute inset-0 bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]"
-                  initial={{ width: '0%' }}
-                  animate={{ width: '100%' }}
+                  className="absolute inset-0 origin-left bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)]"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
                   transition={{ duration: 6, ease: 'linear' }}
-                  layoutId="activeSlideTimer"
                 />
               )}
             </div>

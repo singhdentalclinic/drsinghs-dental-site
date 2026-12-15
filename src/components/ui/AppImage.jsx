@@ -77,6 +77,7 @@ function AppImage({
             onLoad={handleLoad}
             onClick={onClick}
             style={imgStyle}
+            priority={priority}
             unoptimized={isExternal}
             {...props}
           />
@@ -95,6 +96,7 @@ function AppImage({
         onLoad={handleLoad}
         onClick={onClick}
         style={imgStyle}
+        priority={priority}
         unoptimized={isExternal}
         {...props}
       />
@@ -110,7 +112,7 @@ function AppImage({
     quality,
     placeholder,
     blurDataURL,
-    unoptimized: true,
+    unoptimized: !imageSrc.startsWith('/') || imageSrc.startsWith('//'),
     onError: handleError,
     onLoad: handleLoad,
     onClick,
@@ -135,6 +137,7 @@ function AppImage({
   return (
     <Image
       {...imageProps}
+      sizes={sizes}
       alt={alt}
       width={width || 400}
       height={height || 300}

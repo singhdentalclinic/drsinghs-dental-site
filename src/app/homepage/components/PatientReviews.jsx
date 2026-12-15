@@ -78,7 +78,7 @@ const ReviewColumn = ({ reviews, duration = '30s', className = '' }) => {
       }}
     >
       <div
-        className="w-full will-change-transform"
+        className="w-full flow-root"
         style={{
           animation: `marquee ${duration} linear infinite`,
         }}
@@ -103,6 +103,8 @@ export default function PatientReviews({ reviews }) {
     amount: 0.3,
     margin: '-100px 0px -100px 0px',
   });
+
+  const nearby = useInView(sectionRef, { once: true, margin: '500px 0px' });
 
   const reviews1Col = splitArray(reviews, 1);
   const reviews2Col = splitArray(reviews, 2);
@@ -176,39 +178,43 @@ export default function PatientReviews({ reviews }) {
         {/* 
           Main Grid Wrapper Triggered sequentially
         */}
-        <motion.div
-          variants={staggerContainer(0.2)}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          <div className="block md:hidden">
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews1Col[0]} duration="50s" />
-            </motion.div>
-          </div>
+        <div className="h-[600px] md:h-[800px]">
+          {nearby && (
+            <motion.div
+              variants={staggerContainer(0.2)}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, amount: 0.1 }}
+            >
+              <div className="block md:hidden">
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews1Col[0]} duration="50s" />
+                </motion.div>
+              </div>
 
-          <div className="hidden md:grid md:grid-cols-2 gap-6 lg:hidden">
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews2Col[0]} duration="22s" />
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews2Col[1]} duration="20s" className="pt-20" />
-            </motion.div>
-          </div>
+              <div className="hidden md:grid md:grid-cols-2 gap-6 lg:hidden">
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews2Col[0]} duration="22s" />
+                </motion.div>
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews2Col[1]} duration="20s" className="pt-20" />
+                </motion.div>
+              </div>
 
-          <div className="hidden lg:grid lg:grid-cols-3 gap-8">
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews3Col[0]} duration="15s" />
+              <div className="hidden lg:grid lg:grid-cols-3 gap-8">
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews3Col[0]} duration="15s" />
+                </motion.div>
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews3Col[1]} duration="12s" className="pt-32" />
+                </motion.div>
+                <motion.div variants={fadeInUp}>
+                  <ReviewColumn reviews={reviews3Col[2]} duration="8s" className="pt-10" />
+                </motion.div>
+              </div>
             </motion.div>
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews3Col[1]} duration="12s" className="pt-32" />
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <ReviewColumn reviews={reviews3Col[2]} duration="8s" className="pt-10" />
-            </motion.div>
-          </div>
-        </motion.div>
+          )}
+        </div>
       </div>
 
       <AnimatePresence>

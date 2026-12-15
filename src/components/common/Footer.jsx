@@ -171,7 +171,7 @@ export default function Footer() {
                 <Icon name="EnvelopeIcon" size={20} variant="solid" className="flex-shrink-0" />
                 <a
                   href={`mailto:${footerLinks?.contact?.email}`}
-                  className="font-body text-sm text-white/80 hover:text-white hover:underline transition-colors duration-fast"
+                  className="[overflow-wrap:anywhere] font-body text-sm text-white/80 hover:text-white hover:underline transition-colors duration-fast"
                 >
                   {footerLinks?.contact?.email}
                 </a>

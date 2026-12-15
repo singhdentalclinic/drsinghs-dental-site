@@ -32,10 +32,8 @@ export default function JourneyTimeline({ milestones }) {
 
       // STARTING POINT: Center of the first milestone segment (after padding)
       const firstMilestoneX = PADDING_SEGMENTS * SEGMENT_WIDTH + SEGMENT_WIDTH / 2;
-      const initialTrackX = window.innerWidth / 2 - firstMilestoneX;
-
-      // Initialize track position
-      gsap.set(track, { x: initialTrackX });
+      const centerX = (x) => triggerRef.current.clientWidth / 2 - x;
+      gsap.set(track, { x: centerX(firstMilestoneX), force3D: true });
 
       // Initialize path drawing
       gsap.set(path, {
@@ -64,16 +62,19 @@ export default function JourneyTimeline({ milestones }) {
         scrollTrigger: {
           trigger: triggerRef.current,
           start: 'top top',
-          end: () => `+=${milestones.length * 800}`,
+          end: () => `+=${milestones.length * SEGMENT_WIDTH}`,
           pin: true,
+          anticipatePin: 1,
           scrub: 1,
           invalidateOnRefresh: true,
           snap: {
-            snapTo: 1 / milestones.length,
+            // The last pause extends the timeline half a beat past the final move.
+            snapTo: [0, ...milestones.map((_, i) => (i + 1) / (milestones.length + 0.5)), 1],
             duration: { min: 0.1, max: 0.3 },
             delay: 0,
             ease: 'power2.inOut',
             inertia: false,
+            directional: false,
           },
         },
       });
@@ -81,7 +82,6 @@ export default function JourneyTimeline({ milestones }) {
       milestones.forEach((_, i) => {
         // Target center for current milestone i
         const currentMidX = (PADDING_SEGMENTS + i) * SEGMENT_WIDTH + SEGMENT_WIDTH / 2;
-        const targetTrackX = window.innerWidth / 2 - currentMidX;
         const currentProgress = currentMidX / totalWidth;
 
         // Start center (either first milestone or previous one)
@@ -92,10 +92,12 @@ export default function JourneyTimeline({ milestones }) {
         const startProgress = prevMidX / totalWidth;
 
         // Move track, Draw path, and Move ball concurrently
-        tl.to(
+        tl.fromTo(
           track,
+          { x: () => centerX(prevMidX) },
           {
-            x: targetTrackX,
+            x: () => centerX(currentMidX),
+            immediateRender: false,
             ease: 'power2.inOut',
             duration: 1,
           },
@@ -139,7 +141,7 @@ export default function JourneyTimeline({ milestones }) {
   return (
     <section className="bg-muted relative">
       <div ref={triggerRef} className="h-screen overflow-hidden relative flex items-center">
-        <div className="absolute top-[8%] left-0 w-full text-center z-20 pointer-events-none px-4">
+        <div className="absolute top-[88px] md:top-[100px] left-0 w-full text-center z-20 pointer-events-none px-4">
           <h2 className="font-headline text-2xl md:text-3xl lg:text-4xl font-semibold text-text-primary mb-2 md:mb-4">
             A Journey of Excellence
           </h2>
@@ -168,7 +170,7 @@ export default function JourneyTimeline({ milestones }) {
                   transform: `translate(-50%, ${yOffset}px)`,
                 }}
               >
-                <div className="bg-white p-6 rounded-lg shadow-elevation-md w-[320px] md:w-[380px] text-center">
+                <div className="bg-white p-4 md:p-6 rounded-lg shadow-elevation-md w-[min(320px,90vw)] md:w-[380px] text-center">
                   <span className="text-xs font-semibold text-primary px-2 py-1 bg-primary/5 rounded-full">
                     {m.year}
                   </span>
@@ -180,7 +182,7 @@ export default function JourneyTimeline({ milestones }) {
                   </p>
                 </div>
 
-                <div className="mt-6 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                <div className="mt-3 md:mt-6 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg border-4 border-white">
                   <Icon name={m.icon} size={20} variant="solid" className="text-white" />
                 </div>
               </div>

@@ -1,10 +1,12 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import Image from 'next/image';
 import SocialButtons from './socialmediaicons';
 
 export default function InstagramConnect() {
   const containerRef = useRef(null);
+  const nearby = useInView(containerRef, { margin: '200px 0px' });
   const [isMobile, setIsMobile] = useState(false);
 
   const media = [
@@ -179,7 +181,7 @@ export default function InstagramConnect() {
     <section
       style={{
         ...styles.hero,
-        ...(isMobile ? { overflowY: 'hidden', touchAction: 'pan-x' } : {}),
+        ...(isMobile ? { overflowY: 'hidden' } : {}),
       }}
       ref={containerRef}
       tabIndex={0}
@@ -216,7 +218,7 @@ export default function InstagramConnect() {
               </div>
             ) : (
               <video
-                src={item.src}
+                src={nearby ? item.src : undefined}
                 muted
                 loop
                 autoPlay
@@ -231,6 +233,8 @@ export default function InstagramConnect() {
             )}
           </div>
         ))}
+        <link href="https://fonts.cdnfonts.com/css/amsterdam-handwriting" rel="stylesheet" />
+        <link href="https://fonts.cdnfonts.com/css/geist-mono" rel="stylesheet" />
         {/* FIXED CENTER OVERLAY */}
         <div style={styles.overlay}>
           <div style={styles.center}>
